@@ -1,0 +1,159 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Dashboard UTM RIS Ate - Producción Validada</title>
+<style>
+*{box-sizing:border-box} body{margin:0;font-family:Segoe UI,Arial,sans-serif;background:#eef5fb;color:#13213a}
+.page{max-width:1800px;margin:auto;padding:10px 14px}
+.header{background:linear-gradient(90deg,#006ba8 0%,#111a8f 48%,#6b008e 100%);color:#fff;border-radius:0 0 22px 22px;padding:14px 22px;display:flex;align-items:center;justify-content:space-between;gap:15px;box-shadow:0 10px 24px #0003}
+.header h1{font-size:clamp(26px,3vw,48px);margin:0;font-weight:950;letter-spacing:.5px} .header h2{font-size:clamp(16px,1.8vw,28px);margin:3px 0 0;font-weight:800}
+.logo{background:#0c8dbf;border:2px solid #ffffff66;border-radius:14px;padding:10px 18px;text-align:center;font-weight:950;font-size:18px}
+.audit{margin:10px 0;display:grid;grid-template-columns:1fr 1fr 1fr;gap:8px}
+.audit-card{border-radius:14px;padding:9px 12px;font-weight:900;box-shadow:0 5px 12px #0001;background:white;border-left:7px solid #0b71d9}
+.audit-card.ok{border-left-color:#12a66a} .audit-card.warn{border-left-color:#f59e0b}
+.kpis{display:grid;grid-template-columns:repeat(4,1fr);gap:12px;margin-bottom:10px}
+.kpi{min-height:110px;border-radius:28px;color:white;padding:15px 18px;position:relative;overflow:hidden;box-shadow:0 12px 24px #0002}
+.kpi:before{content:"";position:absolute;right:-30px;top:-30px;width:125px;height:125px;border:12px solid #ffffff44;border-radius:50%}
+.kpi .fig{font-size:34px} .kpi .val{font-size:clamp(30px,3.8vw,56px);font-weight:950;line-height:1} .kpi .lab{font-size:13px;font-weight:900;text-transform:uppercase;margin-top:5px}
+.bg1{background:linear-gradient(135deg,#06146f,#0876db)}.bg2{background:linear-gradient(135deg,#008c78,#12bd76)}.bg3{background:linear-gradient(135deg,#ee7600,#ffb231)}.bg4{background:linear-gradient(135deg,#7d11a6,#e02c91)}
+.main{display:grid;grid-template-columns:1.08fr .92fr;gap:12px}
+.panel{background:#fff;border:3px solid #101b62;border-radius:22px;padding:12px;box-shadow:0 8px 18px #0001;margin-bottom:10px}
+.panel-title{background:linear-gradient(90deg,#006ba8,#0b5394);color:white;text-align:center;border-radius:18px;padding:8px 12px;font-size:clamp(17px,1.8vw,25px);font-weight:950;margin-bottom:10px}
+.two{display:grid;grid-template-columns:1fr 1fr;gap:12px}
+.bar{display:grid;grid-template-columns:96px 1fr 55px;gap:8px;align-items:center;margin:6px 0}
+.lbl{font-size:12.5px;font-weight:950}.track{height:22px;background:#edf2f7;border-radius:22px;overflow:hidden}.fill{height:100%;border-radius:22px;background:linear-gradient(90deg,#0b71b9,#6a00a8);color:white;text-align:right;padding-right:6px;font-size:11px;font-weight:950;line-height:22px;min-width:3px}.num{font-weight:950;text-align:right;font-size:13px}
+table{width:100%;border-collapse:collapse} th{background:#101b62;color:#fff;padding:8px;font-size:12px}td{padding:7px;border-bottom:1px solid #e5e7eb;text-align:center;font-weight:800;font-size:12.5px}tr:hover{background:#f4f8ff}
+.badge{display:inline-block;padding:5px 8px;border-radius:999px;font-size:11px;font-weight:950}.okb{background:#dcfce7;color:#166534}.warnb{background:#fef3c7;color:#92400e}.infob{background:#dbeafe;color:#1e40af}
+.story{display:grid;grid-template-columns:1.2fr .8fr;gap:12px}
+.analysis{font-size:13.5px;line-height:1.45}.analysis li{margin-bottom:5px}
+.figures{display:grid;grid-template-columns:repeat(3,1fr);gap:8px;margin-top:8px}
+.figure-card{background:#f3f8ff;border-radius:14px;padding:8px;text-align:center;font-weight:950;color:#101b62}
+.figure-card .emoji{font-size:26px}
+@media(max-width:1180px){.main,.two,.story,.audit,.kpis{grid-template-columns:1fr}.header{flex-direction:column;text-align:center}}
+@media print{body{background:white}.panel,.kpi,.audit-card{box-shadow:none}}
+</style>
+</head>
+<body>
+<header class="header">
+  <div><h1>DIRIS LIMA ESTE - RIS ATE</h1><h2>UTM’s: ANÁLISIS DE PRODUCCIÓN VALIDADO | VISTA ÚNICA</h2></div>
+  <div class="logo">MINSA<br>RIS ATE</div>
+</header>
+
+<div class="page">
+  <section class="audit">
+    <div class="audit-card ok">✅ Validación EESS: OK | 1,413 = 1,413</div>
+    <div class="audit-card ok">✅ Validación Edad: OK | 1,413 = 1,413</div>
+    <div class="audit-card warn">⚠️ Sin variable sexo en Excel: se retiró del dashboard para no inferir datos.</div>
+  </section>
+
+  <section class="kpis">
+    <div class="kpi bg1"><div class="fig">🧪</div><div class="val">4,600</div><div class="lab">Total exámenes tomados</div></div>
+    <div class="kpi bg2"><div class="fig">👩‍⚕️</div><div class="val">1,413</div><div class="lab">Total atenciones registradas</div></div>
+    <div class="kpi bg3"><div class="fig">📈</div><div class="val">3.26</div><div class="lab">Exámenes por atención</div></div>
+    <div class="kpi bg4"><div class="fig">🏥</div><div class="val">ATE</div><div class="lab">EESS mayor producción</div></div>
+  </section>
+
+  <section class="main">
+    <div>
+      <div class="panel">
+        <div class="panel-title">👥 PERFIL DEMOGRÁFICO DE ATENCIONES</div>
+        <div class="two">
+          <div>
+            <h3 style="text-align:center;color:#101b62;margin:0 0 8px">Distribución por edad</h3>
+            <div id="ageBars"></div>
+          </div>
+          <div>
+            <h3 style="text-align:center;color:#101b62;margin:0 0 8px">Lectura rápida</h3>
+            <table>
+              <tr><th>Indicador</th><th>Resultado</th><th>Estado</th></tr>
+              <tr><td>Grupo predominante</td><td>60+ (236)</td><td><span class="badge infob">Mayor demanda</span></td></tr>
+              <tr><td>Registros sin edad</td><td>190</td><td><span class="badge warnb">Depurar</span></td></tr>
+              <tr><td>Atenciones totales</td><td>1,413</td><td><span class="badge okb">Validado</span></td></tr>
+              <tr><td>Pruebas únicas</td><td>47</td><td><span class="badge infob">Normalizadas</span></td></tr>
+            </table>
+            <div class="figures">
+              <div class="figure-card"><div class="emoji">👶</div>Niñez</div>
+              <div class="figure-card"><div class="emoji">🧑</div>Adultos</div>
+              <div class="figure-card"><div class="emoji">👵</div>60+</div>
+            </div>
+          </div>
+        </div>
+      </div>
+
+      <div class="panel">
+        <div class="panel-title">🏥 ATENCIONES POR ESTABLECIMIENTO</div>
+        <div id="eessBars"></div>
+      </div>
+    </div>
+
+    <div>
+      <div class="panel">
+        <div class="panel-title">🏆 TOP 10 EXÁMENES MÁS SOLICITADOS</div>
+        <div id="examBars"></div>
+      </div>
+
+      <div class="panel">
+        <div class="panel-title">🔬 PRINCIPALES PRUEBAS POR EESS</div>
+        <table>
+          <thead><tr><th>EESS</th><th>Prueba</th><th>Cant.</th><th>Lectura</th></tr></thead>
+          <tbody id="byEess"></tbody>
+        </table>
+      </div>
+    </div>
+  </section>
+
+  <section class="panel">
+    <div class="panel-title">📌 CONCLUSIONES EJECUTIVAS PARA DECISIÓN GERENCIAL</div>
+    <div class="story">
+      <div class="analysis">
+        <ul>
+          <li><strong>Producción validada:</strong> se registran <strong>1,413</strong> atenciones y <strong>4,600</strong> exámenes, equivalente a <strong>3.26</strong> exámenes por atención.</li>
+          <li><strong>Mayor concentración asistencial:</strong> <strong>P.S. ATE</strong> registra <strong>760</strong> atenciones.</li>
+          <li><strong>Mayor demanda diagnóstica:</strong> <strong>HEMOGRAMA</strong> es el examen más solicitado con <strong>1,040</strong> registros.</li>
+          <li><strong>Calidad de datos:</strong> se identifican <strong>190</strong> registros sin edad y no existe sexo en la fuente. Se recomienda completar campos para reportes finales.</li>
+          <li><strong>Recomendación:</strong> reforzar insumos, personal de laboratorio y flujo de atención en el EESS de mayor producción y asegurar stock de pruebas del ranking principal.</li>
+        </ul>
+      </div>
+      <table>
+        <tr><th>Control</th><th>Resultado</th></tr>
+        <tr><td>Hojas revisadas</td><td>2</td></tr>
+        <tr><td>Atenciones vs EESS</td><td>OK</td></tr>
+        <tr><td>Atenciones vs Edad</td><td>OK</td></tr>
+        <tr><td>Variable sexo</td><td><span class="badge warnb">No disponible</span></td></tr>
+      </table>
+    </div>
+  </section>
+</div>
+
+<script>
+const DATA = {"total_atenciones": 1413, "total_examenes": 4600, "ratio": 3.26, "eess_counts": [["P.S. ATE", 760], ["P.S. TUPAC AMARU", 653]], "top_eess": ["P.S. ATE", 760], "top_exam": ["HEMOGRAMA", 1040], "age_counts": [["0-4", 150], ["5-9", 83], ["10-14", 52], ["15-19", 67], ["20-24", 94], ["25-29", 84], ["30-34", 101], ["35-39", 73], ["40-44", 54], ["45-49", 80], ["50-54", 76], ["55-59", 73], ["60+", 236], ["Sin edad", 190]], "edad_pred": ["60+", 236], "top_exams": [["HEMOGRAMA", 1040], ["GLUCOSA", 853], ["ORINA", 530], ["PERFIL LIPÍDICO", 528], ["HECES X3", 282], ["CREATININA", 190], ["PERFIL HEPÁTICO", 155], ["UREA", 149], ["THEVENON", 136], ["TRIGLICÉRIDOS", 122]], "top_by_eess": {"P.S. TUPAC AMARU": [["HEMOGRAMA", 501], ["GLUCOSA", 400], ["PERFIL LIPÍDICO", 286], ["ORINA", 228], ["HECES X3", 106]], "P.S. ATE": [["HEMOGRAMA", 539], ["GLUCOSA", 453], ["ORINA", 302], ["PERFIL LIPÍDICO", 242], ["HECES X3", 176]]}, "sin_edad": 190, "examenes_unicos": 47, "validacion": {"total_atenciones": 1413, "total_eess": 1413, "total_edad": 1413, "total_examenes": 4600, "razon_examenes_atencion": 3.26, "validacion_atenciones_eess": "OK", "validacion_atenciones_edad": "OK", "hojas": [{"hoja": "TUPAC", "eess": "P.S. TUPAC AMARU", "fila_inicio_datos": 3, "filas_validas": 653, "filas_vacias": 276}, {"hoja": "ATE", "eess": "P.S. ATE", "fila_inicio_datos": 4, "filas_validas": 760, "filas_vacias": 103}]}};
+function fmt(n){return Number(n).toLocaleString('es-PE')}
+function bar(el,label,value,max,color){
+  const pct=max?(value/max)*100:0;
+  const div=document.createElement('div');
+  div.className='bar';
+  div.innerHTML=`<div class="lbl">${label}</div><div class="track"><div class="fill" style="width:${Math.max(pct,2)}%;background:${color}">${pct>16?fmt(value):''}</div></div><div class="num">${fmt(value)}</div>`;
+  el.appendChild(div);
+}
+const age=document.getElementById('ageBars');
+let maxAge=Math.max(...DATA.age_counts.map(x=>x[1]));
+DATA.age_counts.forEach((x,i)=>bar(age,x[0],x[1],maxAge,['#0b5394','#f97316','#12a66a','#6a00a8','#13b5ea','#e0354f'][i%6]));
+const eess=document.getElementById('eessBars');
+let maxE=Math.max(...DATA.eess_counts.map(x=>x[1]));
+DATA.eess_counts.forEach((x,i)=>bar(eess,x[0],x[1],maxE,i==0?'linear-gradient(90deg,#b01485,#f97316)':'linear-gradient(90deg,#0b71b9,#13b5ea)'));
+const exams=document.getElementById('examBars');
+let maxX=Math.max(...DATA.top_exams.map(x=>x[1]));
+DATA.top_exams.forEach((x,i)=>bar(exams,x[0],x[1],maxX,['#081b74','#0b71b9','#f97316','#b01485','#6a00a8','#12a66a','#e0354f'][i%7]));
+const tbody=document.getElementById('byEess');
+Object.entries(DATA.top_by_eess).forEach(([eess,arr])=>{
+  arr.forEach((x,i)=>{
+    const tr=document.createElement('tr');
+    tr.innerHTML=`<td>${eess}</td><td>${x[0]}</td><td><strong>${fmt(x[1])}</strong></td><td><span class="badge ${i<2?'okb':'infob'}">${i<2?'Alta demanda':'Relevante'}</span></td>`;
+    tbody.appendChild(tr);
+  });
+});
+</script>
+</body>
+</html>
